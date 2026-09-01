@@ -52,7 +52,9 @@ vim.keymap.set("n", "<leader>lf", vim.lsp.buf.format)
 
 local cmp = require("blink.cmp")
 cmp.build():pwait()
-cmp.setup()
+cmp.setup({
+	signature = { enabled = true }
+})
 
 require("vim._core.ui2").enable({
 	enable = true,
@@ -84,7 +86,7 @@ require("oil").setup({
 	preview_win = { update_on_cursor_moved = true }
 })
 
-vim.keymap.set("n", "<leader>e", ":Oil --float --preview<CR>")
+vim.keymap.set("n", "<leader>e", ":Oil --float<CR>")
 
 vim.keymap.set("n", "<leader>sf", ":Pick files<CR>")
 vim.keymap.set("n", "<leader>sg", ":Pick grep_live<CR>")
@@ -101,6 +103,13 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 	end
 })
 
-vim.keymap.set({"n", "x", "v"}, "<leader>y", '"+y')
+vim.keymap.set({ "n", "x", "v" }, "<leader>y", '"+y')
 
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist)
+
+vim.api.nvim_create_autocmd('FileType', {
+	pattern = require("nvim-treesitter").get_installed(),
+	callback = function() vim.treesitter.start() end,
+})
+
+vim.keymap.set("n", "<leader>v", ":e $MYVIMRC<CR>")
