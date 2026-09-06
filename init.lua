@@ -3,10 +3,12 @@ vim.g.mapleader = " "
 vim.o.number = true
 vim.o.relativenumber = true
 vim.o.signcolumn = "yes"
+vim.o.list = true
+vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
 local plugins = { "nvim-treesitter/nvim-treesitter", "mason-org/mason.nvim", "mason-org/mason-lspconfig.nvim",
 	"saghen/blink.lib", "saghen/blink.cmp", "neovim/nvim-lspconfig", "lewis6991/gitsigns.nvim", "nvim-mini/mini.nvim",
-	"stevearc/oil.nvim" }
+	"stevearc/oil.nvim", "folke/tokyonight.nvim" }
 
 local function pack_clean()
 	local active = {}
@@ -43,7 +45,7 @@ end
 
 install_plugins(plugins)
 
-vim.cmd.colorscheme("bark")
+vim.cmd.colorscheme("tokyonight-night")
 
 require("mason").setup()
 require("mason-lspconfig").setup()
@@ -80,6 +82,7 @@ require("mini.icons").setup()
 require("mini.surround").setup()
 require("mini.pairs").setup()
 require("mini.pick").setup()
+require("mini.statusline").setup()
 
 require("oil").setup({
 	float = { preview_split = "right" },
