@@ -89,7 +89,7 @@ require("oil").setup({
 	preview_win = { update_on_cursor_moved = true }
 })
 
-vim.keymap.set("n", "<leader>e", ":Oil --float<CR>")
+vim.keymap.set("n", "<leader>e", ":Oil<CR>")
 
 vim.keymap.set("n", "<leader>sf", ":Pick files<CR>")
 vim.keymap.set("n", "<leader>sg", ":Pick grep_live<CR>")
