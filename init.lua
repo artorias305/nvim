@@ -5,10 +5,18 @@ vim.o.relativenumber = true
 vim.o.signcolumn = "yes"
 vim.o.list = true
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
+vim.o.cursorline = true
+vim.o.scrolloff = 999
+vim.o.shiftwidth = 4
+vim.o.tabstop = 4
+-- vim.o.colorcolumn = '80'
+vim.o.laststatus = 3
 
 local plugins = { "nvim-treesitter/nvim-treesitter", "mason-org/mason.nvim", "mason-org/mason-lspconfig.nvim",
 	"saghen/blink.lib", "saghen/blink.cmp", "neovim/nvim-lspconfig", "lewis6991/gitsigns.nvim", "nvim-mini/mini.nvim",
-	"stevearc/oil.nvim", "folke/tokyonight.nvim" }
+	"stevearc/oil.nvim", "folke/tokyonight.nvim", "sainnhe/everforest", "lukas-reineke/indent-blankline.nvim",
+	"folke/todo-comments.nvim",
+}
 
 local function pack_clean()
 	local active = {}
@@ -44,8 +52,6 @@ local function install_plugins(plugins)
 end
 
 install_plugins(plugins)
-
-vim.cmd.colorscheme("tokyonight-night")
 
 require("mason").setup()
 require("mason-lspconfig").setup()
@@ -84,9 +90,22 @@ require("mini.pairs").setup()
 require("mini.pick").setup()
 require("mini.statusline").setup()
 
+-- require("ibl").setup {
+-- 	indent = { char = "│" },
+-- 	scope = { enabled = false },
+-- }
+--
+-- require("mini.indentscope").setup {
+-- 	symbol = "│",
+-- 	options = { try_as_border = true },
+-- }
+
 require("oil").setup({
 	float = { preview_split = "right" },
-	preview_win = { update_on_cursor_moved = true }
+	preview_win = { update_on_cursor_moved = true },
+	view_options = {
+		show_hidden = true
+	}
 })
 
 vim.keymap.set("n", "<leader>e", ":Oil<CR>")
@@ -116,3 +135,38 @@ vim.api.nvim_create_autocmd('FileType', {
 })
 
 vim.keymap.set("n", "<leader>v", ":e $MYVIMRC<CR>")
+
+require("gitsigns").setup({
+	signs = {
+		add = { text = '+' }, ---@diagnostic disable-line: missing-fields
+		change = { text = '~' }, ---@diagnostic disable-line: missing-fields
+		delete = { text = '_' }, ---@diagnostic disable-line: missing-fields
+		topdelete = { text = '‾' }, ---@diagnostic disable-line: missing-fields
+		changedelete = { text = '~' }, ---@diagnostic disable-line: missing-fields
+	},
+	current_line_blame = true
+})
+
+-- vim.lsp.inlay_hint.enable()
+
+vim.g.everforest_transparent_background = '1'
+
+vim.cmd.colorscheme("tokyonight-night")
+
+vim.keymap.set('n', '<Esc>', ':noh<CR>')
+
+vim.keymap.set('n', '<leader>sv', ":vsp<CR>")
+vim.keymap.set('n', '<leader>sh', ":sp<CR>")
+
+vim.keymap.set("n", "<C-h>", "<C-w>h")
+vim.keymap.set("n", "<C-j>", "<C-w>j")
+vim.keymap.set("n", "<C-k>", "<C-w>k")
+vim.keymap.set("n", "<C-l>", "<C-w>l")
+
+require("todo-comments").setup()
+
+vim.lsp.enable("sourcekit")
+--
+-- require("solarized-osaka").setup({
+-- 	transparent = true
+-- })
