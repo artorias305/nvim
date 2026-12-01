@@ -32,6 +32,9 @@ vim.lsp.enable({'ols', 'zls', 'nushell'}) -- installed locally due to version
 
 require("tree-sitter-manager").setup({
 	auto_install = true,
+	ensure_installed = {
+		'gitcommit'
+	}
 })
 
 local cmp = require('blink.cmp')
