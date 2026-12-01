@@ -11,3 +11,5 @@ map('n', '<leader>sh', builtin.help_tags)
 map('n', '<leader>sb', builtin.buffers)
 
 map('n', '<Esc>', ':noh<CR>')
+
+map({'n', 'x', 'v'}, '<leader>y', '"+y')

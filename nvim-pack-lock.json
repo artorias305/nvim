@@ -35,6 +35,10 @@
     "telescope.nvim": {
       "rev": "1e1bab730218eaf97fce743be3f56e51075928ac",
       "src": "https://github.com/nvim-telescope/telescope.nvim"
+    },
+    "tree-sitter-manager.nvim": {
+      "rev": "81d83444d3ad56f613b70510a54313b44963a868",
+      "src": "https://github.com/romus204/tree-sitter-manager.nvim"
     }
   }
 }
