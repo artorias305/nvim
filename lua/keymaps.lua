@@ -30,3 +30,23 @@ map('n', '<leader>q', function()
 end)
 
 map('n', '<leader>lf', vim.lsp.buf.format)
+
+local function pack_clean()
+	local to_delete = {}
+
+	for _, plugin in ipairs(vim.pack.get()) do
+		if not plugin.active then
+			table.insert(to_delete, plugin.spec.name)
+		end
+	end
+
+	if #to_delete == 0 then
+		vim.print("No inactive plugins to remove.")
+		return
+	end
+
+	vim.pack.del(to_delete)
+	vim.print(to_delete)
+end
+
+map('n', '<leader>pc', pack_clean)
