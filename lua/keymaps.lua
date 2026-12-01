@@ -12,4 +12,21 @@ map('n', '<leader>sb', builtin.buffers)
 
 map('n', '<Esc>', ':noh<CR>')
 
-map({'n', 'x', 'v'}, '<leader>y', '"+y')
+map({ 'n', 'x', 'v' }, '<leader>y', '"+y')
+
+map('n', '<leader>q', function()
+	local qf_exists = false
+	for _, win in ipairs(vim.fn.getwininfo()) do
+		if win.quickfix == 1 then
+			qf_exists = true
+		end
+	end
+	if qf_exists then
+		vim.cmd("cclose")
+	else
+		vim.cmd("copen")
+		vim.diagnostic.setqflist()
+	end
+end)
+
+map('n', '<leader>lf', vim.lsp.buf.format)

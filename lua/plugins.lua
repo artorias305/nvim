@@ -8,7 +8,9 @@ vim.pack.add({
 	'https://github.com/neovim/nvim-lspconfig',
 	'https://github.com/mason-org/mason.nvim',
 	'https://github.com/mason-org/mason-lspconfig.nvim',
-	'https://github.com/romus204/tree-sitter-manager.nvim'
+	'https://github.com/romus204/tree-sitter-manager.nvim',
+	'https://github.com/saghen/blink.lib',
+	'https://github.com/saghen/blink.cmp'
 })
 
 require('rose-pine').setup({
@@ -29,5 +31,9 @@ require("mason-lspconfig").setup()
 vim.lsp.enable({'ols', 'zls', 'nushell'}) -- installed locally due to version
 
 require("tree-sitter-manager").setup({
-	auto_install = true
+	auto_install = true,
 })
+
+local cmp = require('blink.cmp')
+cmp.build():pwait()
+cmp.setup()
