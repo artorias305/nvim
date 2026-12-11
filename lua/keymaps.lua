@@ -8,7 +8,10 @@ local builtin = require("telescope.builtin")
 map('n', '<leader>sf', builtin.find_files)
 map('n', '<leader>sg', builtin.live_grep)
 map('n', '<leader>sh', builtin.help_tags)
-map('n', '<leader>sb', builtin.buffers)
+map('n', '<leader><leader>', builtin.buffers)
+map('n', '<leader>sm', builtin.man_pages)
+map('n', '<leader>sc', builtin.git_commits)
+map('n', '<leader>sb', builtin.git_branches)
 
 map('n', '<Esc>', ':noh<CR>')
 

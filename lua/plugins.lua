@@ -10,7 +10,9 @@ vim.pack.add({
 	'https://github.com/mason-org/mason-lspconfig.nvim',
 	'https://github.com/romus204/tree-sitter-manager.nvim',
 	'https://github.com/saghen/blink.lib',
-	'https://github.com/saghen/blink.cmp'
+	'https://github.com/saghen/blink.cmp',
+	'https://github.com/julian/lean.nvim',
+	'https://github.com/catppuccin/nvim'
 })
 
 require('rose-pine').setup({
@@ -28,7 +30,7 @@ require("mini.surround").setup()
 require("mason").setup()
 require("mason-lspconfig").setup()
 
-vim.lsp.enable({'ols', 'zls', 'nushell'}) -- installed locally due to version
+vim.lsp.enable({'ols'}) -- installed locally due to version
 
 require("tree-sitter-manager").setup({
 	auto_install = true,
@@ -39,4 +41,49 @@ require("tree-sitter-manager").setup({
 
 local cmp = require('blink.cmp')
 cmp.build():pwait()
-cmp.setup()
+cmp.setup({
+	signature = {enabled = true}
+})
+
+vim.g.lean_config = { mappings = true }
+
+-- [revo] ------------
+do
+	vim.filetype.add({
+		extension = {
+			rv = "revo",
+			revo = "revo",
+		},
+	})
+
+	vim.pack.add({
+		{ src = "https://github.com/romus204/tree-sitter-manager.nvim" },
+	})
+	vim.treesitter.language.register("revo", "revo")
+	require("tree-sitter-manager").setup({
+		parser_dir = vim.fn.stdpath("data") .. "/site/parser",
+		query_dir = vim.fn.stdpath("data") .. "/site/queries",
+		auto_install = true,
+		highlight = true,
+		languages = {
+			revo = {
+				install_info = {
+					url = "https://codeberg.org/doomy/tree-sitter-revo",
+					queries = "queries/",
+				},
+			},
+		},
+		nerdfont = true,
+		border = "rounded",
+		min_width = 78,
+		min_height = 40,
+	})
+
+	-- lsp
+	vim.lsp.config("revo", {
+		cmd = { "revo", "lsp" },
+		filetypes = { "revo" },
+		root_markers = { "lib.json", "exe.json", ".git" },
+	})
+	vim.lsp.enable("revo")
+end
