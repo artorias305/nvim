@@ -1,8 +1,17 @@
-require "nvchad.options"
+local o = vim.opt
 
--- add yours here!
+o.number = true
+o.relativenumber = true
 
-local o = vim.o
--- o.cursorlineopt ='both' -- to enable cursorline!
-o.shiftwidth = 4
 o.tabstop = 4
+o.shiftwidth = 4
+
+o.signcolumn = 'yes'
+
+o.incsearch = true
+o.ignorecase = true
+o.smartcase = true
+o.hlsearch = true
+
+o.splitright = true
+o.splitbelow = true
