@@ -1,6 +1,2 @@
-vim.cmd.colorscheme 'catppuccin-mocha'
-
-if vim.g.colors_name == 'rose-pine' then
-	vim.api.nvim_set_hl(0, 'Normal', { bg = None })
-	vim.api.nvim_set_hl(0, 'NormalFloat', { bg = None })
-end
+vim.g.everforest_transparent_background = '1'
+vim.cmd.colorscheme 'everforest'

@@ -53,3 +53,15 @@ local function pack_clean()
 end
 
 map('n', '<leader>pc', pack_clean)
+
+map('n', '<Esc>', function()
+  local ns = vim.api.nvim_get_namespaces()['nvim.multicursor']
+  if ns then
+    vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+  end
+  vim.cmd('noh')
+end, { desc = 'Clear multicursors and search highlight' })
+
+map('n', '<leader>t', ':terminal<CR>')
+
+map('t', '<Esc>', [[<C-\><C-n>]], { noremap = true })

@@ -12,8 +12,13 @@ vim.pack.add({
 	'https://github.com/saghen/blink.lib',
 	'https://github.com/saghen/blink.cmp',
 	'https://github.com/julian/lean.nvim',
-	'https://github.com/catppuccin/nvim'
+	'https://github.com/folke/tokyonight.nvim',
+	'https://github.com/S1M0N38/love2d.nvim',
+	'https://github.com/sainnhe/everforest',
+	'https://github.com/sainnhe/gruvbox-material'
 })
+
+require("love2d").setup({})
 
 require('rose-pine').setup({
 	disable_background = true,
@@ -26,11 +31,13 @@ require('oil').setup()
 
 require("mini.pairs").setup()
 require("mini.surround").setup()
+-- require("mini.statusline").setup()
+-- require("mini.icons").setup()
 
 require("mason").setup()
 require("mason-lspconfig").setup()
 
-vim.lsp.enable({'ols'}) -- installed locally due to version
+vim.lsp.enable({'ols', 'zls'}) -- installed locally due to version
 
 require("tree-sitter-manager").setup({
 	auto_install = true,

@@ -8,9 +8,25 @@
       "rev": "5c8115d95a46aaaf5097fb375d9ef934de0da8d4",
       "src": "https://github.com/saghen/blink.lib"
     },
+    "everforest": {
+      "rev": "85a86eb62409e3ec88713bff3d1b9d7374e112e4",
+      "src": "https://github.com/sainnhe/everforest"
+    },
+    "gruvbox-material": {
+      "rev": "831b471aa32642bbe0ee746bb972759176ef9383",
+      "src": "https://github.com/sainnhe/gruvbox-material"
+    },
+    "jule.nvim": {
+      "rev": "bce7fa0661de76688911af17fc724fdb4eea4b1a",
+      "src": "https://github.com/julelang/jule.nvim"
+    },
     "lean.nvim": {
       "rev": "3e37a39482bcbad6519d564477a97b6520c26230",
       "src": "https://github.com/julian/lean.nvim"
+    },
+    "love2d.nvim": {
+      "rev": "c3d219bae6909e79c9c97fdd64a4a6f6ceaa87f3",
+      "src": "https://github.com/S1M0N38/love2d.nvim"
     },
     "mason-lspconfig.nvim": {
       "rev": "761d376b5fbe6b21f659432ffadc1205c660176c",
@@ -52,9 +68,21 @@
       "rev": "1e1bab730218eaf97fce743be3f56e51075928ac",
       "src": "https://github.com/nvim-telescope/telescope.nvim"
     },
+    "tokyonight.nvim": {
+      "rev": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
+      "src": "https://github.com/folke/tokyonight.nvim"
+    },
     "tree-sitter-manager.nvim": {
       "rev": "81d83444d3ad56f613b70510a54313b44963a868",
       "src": "https://github.com/romus204/tree-sitter-manager.nvim"
+    },
+    "vesper.nvim": {
+      "rev": "2e61eeb4abad393bb00d6ad12df6f13e8b9055c6",
+      "src": "https://github.com/nexxeln/vesper.nvim"
+    },
+    "vscode.nvim": {
+      "rev": "a2aee499c7276228956eee6313b60639ea37a741",
+      "src": "https://github.com/mofiqul/vscode.nvim"
     }
   }
 }
